@@ -1,22 +1,28 @@
 :root,
 
 [data-theme="dark"] {
-    --bg: #000000;
-    --accent: #272727;
-    --border-accent: #3e3e3e;
-    --text-main: rgb(210, 210, 210);
+  --bg: #000000;
+  --accent: #272727;
+  --border-accent: #3e3e3e;
+  --text-main: rgb(210, 210, 210);
+  --window-bg: rgba(32, 32, 32, 0.265);
+  --menu-bg: rgba(32, 32, 32, 0.619);
+  --close-b: rgba(12, 12, 12, 0.772);
 }
 
 [data-theme=light] {
-    --bg: #f0f0f0;
-    --acceent: aliceblue;
-    --border-accent: #9bbbff;
-    --text-main: rgb(55, 55, 55);
+  --bg: #f0f0f0;
+  --accent: aliceblue;
+  --border-accent: #d5d5d5;
+  --text-main: rgb(55, 55, 55);
+    --window-bg: rgba(225, 225, 225, 0.265);
+  --menu-bg: rgba(225, 225, 225, 0.619);
+    --close-b: rgba(198, 198, 198, 0.614);
 }
 
 [data-theme="light"] .tog-light,
 [data-theme="dark"] .tog-dark {
-    display: none;
+  display: none;
 }
 
 .lexend {
@@ -27,19 +33,32 @@
 }
 
 html {
-  background-color: var(--bg);
+  touch-action: none;
+  user-select: none;
+  background-image: linear-gradient(to bottom right, var(--bg), var(--accent));
   font-family: monospace;
-  color: aliceblue;
-  border: var(--acceent);
+  color: var(--text-main);
+  border: var(--accent);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100vh;
+
 }
 
 .window {
-  border:solid 2px var(--accent);
+  position: absolute;
+  border: solid 2px var(--accent);
   padding-left: 10px;
   padding-right: 10px;
   padding-bottom: 10px;
   border-radius: 10px;
-  background-color: rgba(32, 32, 32, 0.265);
+  background-color: var(--window-bg);
+  width: 20%;
+  height: fit-content;
 }
 
 .menu-bar {
@@ -47,30 +66,30 @@ html {
   flex-direction: row;
   flex-wrap: nowrap;
   justify-content: space-between;
-  border:solid 2px var(--accent);
+  border: solid 2px var(--accent);
   margin-bottom: 10px;
   padding: 5px;
   border-radius: 10px;
-  background-color: rgba(32, 32, 32, 0.619);
+  background-color: var(--menu-bg);
   max-height: 25px;
 
 }
 
-.menu-bar p{
+.menu-bar p {
   position: relative;
   top: -7px;
-  color: var(--acceent);
+  color: var(--text-main);
   padding-left: 10px;
   padding-right: 10px;
 }
 
-.menu-bar a{
-  color: var(--acceent);
+.menu-bar a {
+  color: var(--text-main);
   text-decoration: none;
 }
 
-.title-bar{
-    display: flex;
+.title-bar {
+  display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
   justify-content: space-between;
@@ -78,9 +97,9 @@ html {
   border-bottom: 2px solid rgb(43, 38, 98);
 }
 
-.title-bar button{
-  background-color: rgba(255, 255, 255, 0.247);
-  color: var(--acceent);
+.title-bar button {
+  background-color: var(--close-b);
+  color: var(--accent);
   border-radius: 100%;
   padding: 0px;
   margin-top: 8px;
@@ -90,20 +109,85 @@ html {
   border-color: rgba(255, 255, 255, 0);
 }
 
-.title-bar button:hover{
-  background-color: rgb(255, 0, 47);
+.title-bar button:hover {
+  background-color: red;
   color: var(--bg);
   border-color: transparent;
 }
 
-.title-bar h3{
-font-style: italic;
+.title-bar h3 {
+  font-style: italic;
   font-size: 14px;
   margin-top: 10px;
   margin-bottom: 9px;
 }
 
-.win-content{
+.win-content {
   margin-top: -7px;
   margin-bottom: -14px;
+}
+
+.taskbar {
+  display: flex;
+  flex-direction: row;
+  align-self: center;
+  flex-wrap: wrap;
+  width: fit-content;
+  justify-content: space-evenly;
+  border: solid 2px var(--accent);
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background-color: var(--menu-bg);
+  max-height: 25px;
+  position: fixed;
+  bottom: 10px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.taskbar button {
+  background-color: var(--accent);
+  color: var(--text-main);
+  border-radius: 5px;
+  padding: 0px;
+  margin-top: 1px;
+  margin-left: 5px;
+  margin-right: 5px;
+  padding-top: 2px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-color: transparent;
+}
+
+.taskbar button:hover {
+  background-color: var(--border-accent);
+  color: var(--text-main);
+  border-radius: 5px;
+  padding: 0px;
+  margin-top: 1px;
+  margin-left: 5px;
+  margin-right: 5px;
+  padding-top: 2px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-color: transparent;
+}
+
+.blog {
+  position: absolute;
+  border: solid 2px var(--accent);
+  padding-left: 7px;
+  padding-right: 10px;
+  padding-bottom: 10px;
+  border-radius: 10px;
+  background-color: var(--menu-bg);
+  width: 500px;
+  height: 1042px;
+}
+
+.blog iframe{
+  border-color: transparent;
+  border-radius: 7px;
+  margin-top: 12px;
+  margin-left: -1px;
 }

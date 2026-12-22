@@ -7,12 +7,13 @@
     <link rel="stylesheet" href="./style.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <script src="./script.js"></script>
+    <script src="./script.js" defer></script>
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
     <title>sky web os</title>
 </head>
 
 <body>
+    <!-- Menu Bar code starts here -->
     <div class="menu-bar">
         <p>
             <a href="./index.html">sky web os</a>
@@ -23,12 +24,14 @@
         <p id="timeIs">
         </p>
     </div>
-    <div class="window">
-        <div class="title-bar">
+    <!-- Menu Bar code ends here -->
+    <!-- Window code starts here -->
+    <div class="window" id="window">
+        <div class="title-bar" id="windowtitle-bar">
             <h3>
                 About Me!
             </h3>
-            <div class="nav-button">
+            <div class="nav-button" id="welcomeClose">
                 <button class="close">
                     •
                 </button>
@@ -44,6 +47,44 @@
             </h3>
         </div>
     </div>
+
+        <div class="blog" id="blog">
+        <div class="title-bar" id="blogtitle-bar">
+            <h3>
+                My Blog! - Was sky the limit?
+            </h3>
+            <div class="nav-button" id="blogClose">
+                <button class="close">
+                    •
+                </button>
+            </div>
+        </div>
+        <div class="win-content">
+            <iframe src="https://sky-src.github.io/was-sky-the-limit/index.html" width="500" height="1000">
+
+            </iframe>
+        </div>
+    </div>
+    <!-- Window code ends here -->
+         <!-- Taskbar code starts here -->
+     <div class="taskbar">
+        <div>
+            <button id="welcomeOpen">
+                Welcome!
+            </button>
+        </div>
+                <div>
+            <button id="blogOpen">
+                Was sky the limit?
+            </button>
+        </div>
+        <div>
+  <button class="theme-toggle" aria-label="toggle-color">
+    <span class="tog-dark">dark-mode</span>
+    <span class="tog-light">light-mode</span></button>
+        </div>
+     </div>
+         <!-- Taskbar code ends here -->
 </body>
 
 </html>
