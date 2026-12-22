@@ -1,3 +1,24 @@
+:root,
+
+[data-theme="dark"] {
+    --bg: #000000;
+    --accent: #272727;
+    --border-accent: #3e3e3e;
+    --text-main: rgb(210, 210, 210);
+}
+
+[data-theme=light] {
+    --bg: #f0f0f0;
+    --acceent: aliceblue;
+    --border-accent: #9bbbff;
+    --text-main: rgb(55, 55, 55);
+}
+
+[data-theme="light"] .tog-light,
+[data-theme="dark"] .tog-dark {
+    display: none;
+}
+
 .lexend {
   font-family: "Lexend", sans-serif;
   font-optical-sizing: auto;
@@ -6,16 +27,17 @@
 }
 
 html {
-  background-color: #010101;
+  background-color: var(--bg);
   font-family: monospace;
   color: aliceblue;
+  border: var(--acceent);
 }
 
 .window {
-  border-color: aliceblue;
-  border: 10px;
-  border: solid;
-  padding: 10px;
+  border:solid 2px var(--accent);
+  padding-left: 10px;
+  padding-right: 10px;
+  padding-bottom: 10px;
   border-radius: 10px;
   background-color: rgba(32, 32, 32, 0.265);
 }
@@ -25,10 +47,8 @@ html {
   flex-direction: row;
   flex-wrap: nowrap;
   justify-content: space-between;
-  border-color: aliceblue;
-  border: 10px;
+  border:solid 2px var(--accent);
   margin-bottom: 10px;
-  border: solid;
   padding: 5px;
   border-radius: 10px;
   background-color: rgba(32, 32, 32, 0.619);
@@ -39,13 +59,13 @@ html {
 .menu-bar p{
   position: relative;
   top: -7px;
-  color: aliceblue;
+  color: var(--acceent);
   padding-left: 10px;
   padding-right: 10px;
 }
 
 .menu-bar a{
-  color: aliceblue;
+  color: var(--acceent);
   text-decoration: none;
 }
 
@@ -55,24 +75,35 @@ html {
   flex-wrap: nowrap;
   justify-content: space-between;
   padding: 0px;
-  border:solid;
-  border: white;
-  border: 10px;
-
+  border-bottom: 2px solid rgb(43, 38, 98);
 }
 
 .title-bar button{
-  background-color: transparent;
-  color: aliceblue;
+  background-color: rgba(255, 255, 255, 0.247);
+  color: var(--acceent);
   border-radius: 100%;
-  padding: 5px;
-  margin: 2px;
-  border-style: dashed;
-  border-color: rgba(255, 255, 255, 0.247);
+  padding: 0px;
+  margin-top: 8px;
+  margin-right: -2px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-color: rgba(255, 255, 255, 0);
 }
 
 .title-bar button:hover{
-  background-color: rgba(255, 255, 255, 0.198);
-  color: aliceblue;
+  background-color: rgb(255, 0, 47);
+  color: var(--bg);
   border-color: transparent;
+}
+
+.title-bar h3{
+font-style: italic;
+  font-size: 14px;
+  margin-top: 10px;
+  margin-bottom: 9px;
+}
+
+.win-content{
+  margin-top: -7px;
+  margin-bottom: -14px;
 }
