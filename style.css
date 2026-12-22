@@ -2,6 +2,7 @@
 
 [data-theme="dark"] {
   --bg: #000000;
+  --bg-g: linear-gradient(to bottom right, var(--bg), var(--accent));
   --accent: #272727;
   --border-accent: #3e3e3e;
   --text-main: rgb(210, 210, 210);
@@ -11,8 +12,9 @@
 }
 
 [data-theme=light] {
-  --bg: #f0f0f0;
-  --accent: aliceblue;
+  --bg: #bfcfe1;
+    --bg-g: linear-gradient(to bottom right, var(--bg), var(--accent));
+  --accent: rgb(212, 212, 212);
   --border-accent: #d5d5d5;
   --text-main: rgb(55, 55, 55);
     --window-bg: rgba(225, 225, 225, 0.265);
@@ -35,7 +37,7 @@
 html {
   touch-action: none;
   user-select: none;
-  background-image: linear-gradient(to bottom right, var(--bg), var(--accent));
+  background-image: var(--bg-g);
   font-family: monospace;
   color: var(--text-main);
   border: var(--accent);
